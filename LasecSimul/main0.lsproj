@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "components": [
+    {
+      "id": "devkitC-1",
+      "typeId": "subcircuits.esp32_devkitc_v4",
+      "properties": {
+        "__ui_idLabelX": 0,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": -16,
+        "__ui_valueLabelY": 20,
+        "__ui_valueLabelRotation": 0,
+        "__ui_exposedMcu_mcu1_firmwarePath": "c:\\Prof_Josue\\0II1\\II1P08_DSP\\sourcecode\\merged.bin"
+      },
+      "label": "devkitC-1",
+      "showId": true,
+      "showValue": false,
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 44,
+        "y": 28,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "lasecplot-1",
+      "typeId": "peripherals.lasecplot",
+      "properties": {
+        "source_name": "main0",
+        "baudrate": 921600,
+        "data_bits": 8,
+        "stop_bits": 1,
+        "parity": "none",
+        "mode": "read-only"
+      },
+      "label": "main0",
+      "showValue": false,
+      "showDialValue": false,
+      "visual": {
+        "x": 232,
+        "y": 73.6,
+        "rotation": 0
+      }
+    }
+  ],
+  "topology": {
+    "revision": 1,
+    "nodes": [],
+    "conductors": [
+      {
+        "id": "wire-esp-tx",
+        "from": {
+          "kind": "port",
+          "componentId": "lasecplot-1",
+          "pinId": "rx"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "devkitC-1",
+          "pinId": "TX"
+        },
+        "vertices": []
+      },
+      {
+        "id": "wire-esp-rx",
+        "from": {
+          "kind": "port",
+          "componentId": "lasecplot-1",
+          "pinId": "tx"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "devkitC-1",
+          "pinId": "RX"
+        },
+        "vertices": []
+      }
+    ]
+  },
+  "visual": {
+    "viewport": {
+      "x": 238.87929290334353,
+      "y": 77.5737187753794,
+      "zoom": 1.8114473285278125
+    },
+    "wireRoutes": "explicit"
+  },
+  "simulationSettings": {}
+}
