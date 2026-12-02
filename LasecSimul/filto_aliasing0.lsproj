@@ -5,7 +5,7 @@
       "id": "Rail-34",
       "typeId": "sources.rail",
       "properties": {
-        "voltage": 1.65,
+        "voltage": 5,
         "__ui_idLabelX": -24,
         "__ui_idLabelY": -15.999999999999998,
         "__ui_idLabelRotation": 90,
@@ -29,7 +29,7 @@
       "id": "Rail-33",
       "typeId": "sources.rail",
       "properties": {
-        "voltage": -1.65,
+        "voltage": -5,
         "__ui_idLabelX": 24,
         "__ui_idLabelY": -16,
         "__ui_idLabelRotation": 90,
@@ -63,7 +63,7 @@
         "alwaysOn": false,
         "bipolar": false,
         "floating": false,
-        "midVoltage": -1.65,
+        "midVoltage": 0,
         "__ui_idLabelX": 64,
         "__ui_idLabelY": -24,
         "__ui_idLabelRotation": 0,
@@ -97,7 +97,7 @@
         "alwaysOn": false,
         "bipolar": false,
         "floating": false,
-        "midVoltage": -1.65,
+        "midVoltage": 0,
         "__ui_idLabelX": 64,
         "__ui_idLabelY": -24,
         "__ui_idLabelRotation": 0,
@@ -221,7 +221,7 @@
         "switchPins": false,
         "voltPos": 5,
         "voltNeg": 0,
-        "outImpedance": 1e-7
+        "outImpedance": 1e-07
       },
       "label": "opAmp-43",
       "showId": false,
@@ -342,7 +342,7 @@
         "alwaysOn": false,
         "bipolar": false,
         "floating": false,
-        "midVoltage": -1.65,
+        "midVoltage": 0,
         "__ui_idLabelX": 64,
         "__ui_idLabelY": -24,
         "__ui_idLabelRotation": 0,
@@ -401,10 +401,58 @@
         "y": -149.60000000000008,
         "rotation": 0
       }
+    },
+    {
+      "id": "Rail-160",
+      "typeId": "sources.rail",
+      "properties": {
+        "voltage": -1.65,
+        "__ui_idLabelX": 24,
+        "__ui_idLabelY": -16,
+        "__ui_idLabelRotation": 90,
+        "__ui_valueLabelX": -8.000000000000002,
+        "__ui_valueLabelY": -20,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Rail-160",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "voltage",
+      "flipH": true,
+      "flipV": false,
+      "visual": {
+        "x": 244,
+        "y": -383.5,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Resistor-161",
+      "typeId": "passive.resistor",
+      "properties": {
+        "resistance": 30000,
+        "__ui_idLabelX": -12,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": -7,
+        "__ui_valueLabelY": -17,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Resistor-161",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "resistance",
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 204,
+        "y": -380,
+        "rotation": 0
+      }
     }
   ],
   "topology": {
-    "revision": 80,
+    "revision": 81,
     "nodes": [
       {
         "id": "Node-30",
@@ -807,6 +855,38 @@
           {
             "x": -76.19223129497328,
             "y": -125.60000000000008
+          }
+        ]
+      },
+      {
+        "id": "Connector-162",
+        "from": {
+          "kind": "port",
+          "componentId": "Rail-160",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Resistor-161",
+          "pinId": "pin-2"
+        },
+        "vertices": []
+      },
+      {
+        "id": "Connector-163",
+        "from": {
+          "kind": "port",
+          "componentId": "Resistor-161",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-28"
+        },
+        "vertices": [
+          {
+            "x": 176,
+            "y": -375.5
           }
         ]
       }
