@@ -221,7 +221,7 @@
         "switchPins": false,
         "voltPos": 5,
         "voltNeg": 0,
-        "outImpedance": 1e-07
+        "outImpedance": 1e-7
       },
       "label": "opAmp-43",
       "showId": false,
@@ -452,7 +452,7 @@
     }
   ],
   "topology": {
-    "revision": 81,
+    "revision": 97,
     "nodes": [
       {
         "id": "Node-30",
@@ -894,9 +894,9 @@
   },
   "visual": {
     "viewport": {
-      "x": 191.8393956156756,
-      "y": 485.80766987497356,
-      "zoom": 1.000000000000003
+      "x": 220.93470642462296,
+      "y": 332.40513525698395,
+      "zoom": 0.6179472447842588
     },
     "wireRoutes": "explicit"
   },

@@ -212,11 +212,11 @@ if __name__ == '__main__':
     # Exemplo usado em src/main0.cpp: passa-faixa que deixa passar 800 Hz
     # e atenua 100 Hz e 2200 Hz, com fs = 8 kHz.
     sos, fc, f_comp = findDigitalFilterIIRBiquadsByTargetFreq(
-        fDesejada=10,   # Hz. Numero para lowpass/highpass; [f1, f2] para bandpass/bandstop
+        fDesejada=15,   # Hz. Numero para lowpass/highpass; [f1, f2] para bandpass/bandstop
         ordem=4,                # par >= 2. Em bandpass/bandstop gera "ordem" biquads; senao ordem/2
         fs=100.0,              # frequencia de amostragem do firmware (Hz)
         filterType="lowpass",  # lowpass, highpass, bandpass ou bandstop
-        desvio=0.05,            # em fDesejada a magnitude sera 1 - desvio (isBP=True) ou desvio (isBP=False)
+        desvio=0.02,            # em fDesejada a magnitude sera 1 - desvio (isBP=True) ou desvio (isBP=False)
         isBP=True,              # True: fDesejada esta na banda de passagem
         plot=True,
     )

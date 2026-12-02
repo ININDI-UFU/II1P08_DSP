@@ -29,8 +29,8 @@ constexpr float    f2    = 40.0f;       // tom acima do corte  -> deve ser atenu
 // };
 
 float biquads_df2t[2][5] = {
-    {1.133930077e-02f, 2.267860154e-02f, 1.133930077e-02f, -8.253196896e-01f, 1.978851404e-01f},
-    {1.000000000e+00f, 2.000000000e+00f, 1.000000000e+00f, -1.078756203e+00f, 5.657278525e-01f},
+    {5.166065094e-02f, 1.033213019e-01f, 5.166065094e-02f, -2.846059140e-01f, 5.828870303e-02f},
+    {1.000000000e+00f, 2.000000000e+00f, 1.000000000e+00f, -3.930048457e-01f, 4.613631273e-01f},
 };
 
 constexpr int NUM_BIQUADS = sizeof(biquads_df2t) / sizeof(biquads_df2t[0]);  // = numero de linhas

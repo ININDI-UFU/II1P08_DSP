@@ -215,7 +215,7 @@
       "id": "Capacitor-23",
       "typeId": "passive.capacitor",
       "properties": {
-        "capacitance": 7.95e-06,
+        "capacitance": 0.00000795,
         "__ui_simulideRaw_resistance": "1e-06 Ω",
         "__ui_simulideRaw_initvolt": "0 V",
         "__ui_idLabelX": 16.000000000000004,
@@ -356,7 +356,7 @@
       "id": "Capacitor-9",
       "typeId": "passive.capacitor",
       "properties": {
-        "capacitance": 7.95e-06,
+        "capacitance": 0.00000795,
         "__ui_simulideRaw_resistance": "1e-06 Ω",
         "__ui_simulideRaw_initvolt": "0 V",
         "__ui_idLabelX": 24,
@@ -393,7 +393,7 @@
         "switchPins": false,
         "voltPos": 5,
         "voltNeg": 0,
-        "outImpedance": 1e-07
+        "outImpedance": 1e-7
       },
       "label": "opAmp-43",
       "showId": false,
@@ -443,7 +443,7 @@
         "switchPins": false,
         "voltPos": 5,
         "voltNeg": 0,
-        "outImpedance": 1e-07
+        "outImpedance": 1e-7
       },
       "label": "opAmp-43",
       "showId": false,
@@ -565,7 +565,7 @@
         "switchPins": false,
         "voltPos": 5,
         "voltNeg": 0,
-        "outImpedance": 1e-07
+        "outImpedance": 1e-7
       },
       "label": "opAmp-94",
       "showId": false,
@@ -796,7 +796,7 @@
     }
   ],
   "topology": {
-    "revision": 13,
+    "revision": 14,
     "nodes": [
       {
         "id": "Node-30",
@@ -1754,9 +1754,9 @@
   },
   "visual": {
     "viewport": {
-      "x": 561.6850651675218,
-      "y": 411.80662861936446,
-      "zoom": 1.733455453029743
+      "x": 415.10011669283074,
+      "y": 538.2709024077388,
+      "zoom": 1.3166075546759355
     },
     "wireRoutes": "explicit"
   },
