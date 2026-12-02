@@ -1,0 +1,794 @@
+{
+  "schemaVersion": 2,
+  "components": [
+    {
+      "id": "Rail-34",
+      "typeId": "sources.rail",
+      "properties": {
+        "voltage": 5,
+        "__ui_idLabelX": -24,
+        "__ui_idLabelY": -15.999999999999998,
+        "__ui_idLabelRotation": 90,
+        "__ui_valueLabelX": 7.999999999999999,
+        "__ui_valueLabelY": -20,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Rail-41",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "voltage",
+      "flipH": false,
+      "flipV": true,
+      "visual": {
+        "x": 140,
+        "y": -252,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Rail-33",
+      "typeId": "sources.rail",
+      "properties": {
+        "voltage": -5,
+        "__ui_idLabelX": 24,
+        "__ui_idLabelY": -16,
+        "__ui_idLabelRotation": 90,
+        "__ui_valueLabelX": -8.000000000000002,
+        "__ui_valueLabelY": -20,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Rail-41",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "voltage",
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 140,
+        "y": -332,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "WaveGen-32",
+      "typeId": "sources.wave_gen",
+      "properties": {
+        "waveType": "Sine",
+        "freqHz": 110,
+        "semiAmplitude": 1,
+        "__ui_simulideRaw_out": "true",
+        "phaseShift": 0,
+        "__ui_simulideRaw_steps": "100",
+        "duty": 50,
+        "alwaysOn": false,
+        "bipolar": false,
+        "floating": false,
+        "midVoltage": -1.65,
+        "__ui_idLabelX": 64,
+        "__ui_idLabelY": -24,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 16,
+        "__ui_valueLabelY": 8,
+        "__ui_valueLabelRotation": 0,
+        "running": true
+      },
+      "label": "WaveGen-116",
+      "showId": false,
+      "showValue": true,
+      "flipH": true,
+      "flipV": false,
+      "visual": {
+        "x": 252,
+        "y": -308,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "WaveGen-31",
+      "typeId": "sources.wave_gen",
+      "properties": {
+        "waveType": "Sine",
+        "freqHz": 10,
+        "semiAmplitude": 1,
+        "__ui_simulideRaw_out": "false",
+        "phaseShift": 0,
+        "__ui_simulideRaw_steps": "100",
+        "duty": 50,
+        "alwaysOn": false,
+        "bipolar": false,
+        "floating": false,
+        "midVoltage": -1.65,
+        "__ui_idLabelX": 64,
+        "__ui_idLabelY": -24,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 17,
+        "__ui_valueLabelY": 8,
+        "__ui_valueLabelRotation": 0,
+        "running": false
+      },
+      "label": "WaveGen-115",
+      "showId": false,
+      "showValue": true,
+      "flipH": true,
+      "flipV": false,
+      "visual": {
+        "x": 252,
+        "y": -356,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Resistor-29",
+      "typeId": "passive.resistor",
+      "properties": {
+        "resistance": 30000,
+        "__ui_idLabelX": -12,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": -7,
+        "__ui_valueLabelY": -17,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Resistor-61",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "resistance",
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 204,
+        "y": -308,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Ground-25",
+      "typeId": "other.ground",
+      "properties": {
+        "__ui_idLabelX": -16,
+        "__ui_idLabelY": 8,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 0,
+        "__ui_valueLabelY": 0,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Ground-33",
+      "showId": false,
+      "showValue": false,
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 92,
+        "y": -68,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Oscope-17",
+      "typeId": "meters.oscope",
+      "properties": {
+        "inputMode": "single",
+        "filter": 0.3,
+        "autoScale": false,
+        "tracks": 1,
+        "sampleIntervalNs": 50000,
+        "tunnels": ",,,,",
+        "__ui_simulideRaw_basicx": "135 _px",
+        "__ui_simulideRaw_basicy": "135 _px",
+        "__ui_simulideRaw_buffersize": "600000 Samples",
+        "__ui_simulideRaw_connectgnd": "true",
+        "__ui_simulideRaw_inputimped": "10 MΩ",
+        "__ui_simulideRaw_testtime": "0 ns",
+        "__ui_simulideRaw_dotest": "false",
+        "__ui_simulideRaw_timdiv": "47409830784",
+        "__ui_simulideRaw_timpos": "16368780602,16368780602,16368780602,16368780602,",
+        "__ui_simulideRaw_voldiv": "0.840864,0.840864,0.840864,0.840864,",
+        "__ui_simulideRaw_trigger": "1",
+        "__ui_simulideRaw_autosc": "4",
+        "__ui_simulideRaw_hidech": "false,false,false,false,",
+        "__ui_simulideRaw_volpos": "-4.96123,-4.96123,-4.96123,-4.96123,",
+        "__ui_instrumentView": "{\"version\":1,\"kind\":\"oscope\",\"width\":820,\"height\":570,\"timeZeroRatio\":0.5,\"activeTab\":\"all\",\"timeDivMs\":47.409830784,\"tracks\":1,\"channels\":[{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602}],\"triggerSource\":1,\"autoScaleChannel\":\"none\",\"filterThreshold\":0.3}",
+        "__ui_idLabelX": -80,
+        "__ui_idLabelY": -80,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 0,
+        "__ui_valueLabelY": 0,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Oscope-20",
+      "showId": false,
+      "showValue": false,
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 196,
+        "y": -148,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "opAmp-6",
+      "typeId": "active.opamp",
+      "properties": {
+        "gain": 10000,
+        "__ui_idLabelX": 16,
+        "__ui_idLabelY": 32,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 0,
+        "__ui_valueLabelY": 0,
+        "__ui_valueLabelRotation": 0,
+        "powerPins": true,
+        "switchPins": false,
+        "voltPos": 5.0,
+        "voltNeg": 0.0,
+        "outImpedance": 1e-07
+      },
+      "label": "opAmp-43",
+      "showId": false,
+      "showValue": false,
+      "flipH": true,
+      "flipV": true,
+      "visual": {
+        "x": 140,
+        "y": -292,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Ground-5",
+      "typeId": "other.ground",
+      "properties": {
+        "__ui_idLabelX": -16,
+        "__ui_idLabelY": 8,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 0,
+        "__ui_valueLabelY": 0,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Ground-33",
+      "showId": false,
+      "showValue": false,
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 180,
+        "y": -260,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Resistor-4",
+      "typeId": "passive.resistor",
+      "properties": {
+        "resistance": 30000,
+        "__ui_idLabelX": -12,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": -10,
+        "__ui_valueLabelY": -17,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Resistor-61",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "resistance",
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 148,
+        "y": -356,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Resistor-3",
+      "typeId": "passive.resistor",
+      "properties": {
+        "resistance": 30000,
+        "__ui_idLabelX": -12,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": -8,
+        "__ui_valueLabelY": -17,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Resistor-61",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "resistance",
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 204,
+        "y": -356,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "SerialPort-38",
+      "typeId": "peripherals.serialport",
+      "properties": {
+        "__ui_simulideRaw_auto": "false",
+        "__ui_simulideRaw_port": "\\\\.\\CNCB0",
+        "baudrate": 115200,
+        "data_bits": 8,
+        "stop_bits": 1,
+        "__ui_simulideRaw_serialmon": "false",
+        "__ui_idLabelX": -34,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 0,
+        "__ui_valueLabelY": 0,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "SerialPort-101",
+      "showId": false,
+      "showValue": false,
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": -44,
+        "y": -132,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "Resistor-152",
+      "typeId": "passive.resistor",
+      "properties": {
+        "resistance": 30000,
+        "__ui_idLabelX": -12,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": -7,
+        "__ui_valueLabelY": -17,
+        "__ui_valueLabelRotation": 0
+      },
+      "label": "Resistor-152",
+      "showId": false,
+      "showValue": true,
+      "valueLabelPropertyKey": "resistance",
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": 204,
+        "y": -332,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "WaveGen-153",
+      "typeId": "sources.wave_gen",
+      "properties": {
+        "waveType": "Sine",
+        "freqHz": 40,
+        "semiAmplitude": 1,
+        "__ui_simulideRaw_out": "false",
+        "phaseShift": 0,
+        "__ui_simulideRaw_steps": "100",
+        "duty": 50,
+        "alwaysOn": false,
+        "bipolar": false,
+        "floating": false,
+        "midVoltage": -1.65,
+        "__ui_idLabelX": 64,
+        "__ui_idLabelY": -24,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": 16,
+        "__ui_valueLabelY": 8,
+        "__ui_valueLabelRotation": 0,
+        "running": false
+      },
+      "label": "WaveGen-153",
+      "showId": false,
+      "showValue": true,
+      "flipH": true,
+      "flipV": false,
+      "visual": {
+        "x": 256,
+        "y": -332,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "devkitC-155",
+      "typeId": "subcircuits.esp32_devkitc_v4",
+      "properties": {
+        "__ui_idLabelX": 0,
+        "__ui_idLabelY": -20,
+        "__ui_idLabelRotation": 0,
+        "__ui_valueLabelX": -16,
+        "__ui_valueLabelY": 20,
+        "__ui_valueLabelRotation": 0,
+        "__ui_simulideProgram": "merged.bin",
+        "__ui_simulideMainCompId": "Esp32-2",
+        "__ui_exposedMcu_mcu1_firmwarePath": "c:\\Prof_Josue\\0II1\\II1P08_DSP\\sourcecode\\merged.bin"
+      },
+      "label": "devkitC-155",
+      "showId": true,
+      "showValue": false,
+      "flipH": false,
+      "flipV": false,
+      "visual": {
+        "x": -220,
+        "y": -196,
+        "rotation": 0
+      }
+    }
+  ],
+  "topology": {
+    "revision": 0,
+    "nodes": [
+      {
+        "id": "Node-30",
+        "position": {
+          "x": 176,
+          "y": -308
+        }
+      },
+      {
+        "id": "Node-28",
+        "position": {
+          "x": 176,
+          "y": -356
+        }
+      },
+      {
+        "id": "Node-27",
+        "position": {
+          "x": 108,
+          "y": -292
+        }
+      },
+      {
+        "id": "Node-154",
+        "position": {
+          "x": 176,
+          "y": -332
+        }
+      },
+      {
+        "id": "Node-157",
+        "position": {
+          "x": 100,
+          "y": -292
+        }
+      }
+    ],
+    "conductors": [
+      {
+        "id": "connector-112",
+        "from": {
+          "kind": "node",
+          "nodeId": "Node-27"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Resistor-4",
+          "pinId": "pin-1"
+        },
+        "vertices": [
+          {
+            "x": 108,
+            "y": -356
+          }
+        ]
+      },
+      {
+        "id": "connector-113",
+        "from": {
+          "kind": "port",
+          "componentId": "Resistor-4",
+          "pinId": "pin-2"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-28"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-114",
+        "from": {
+          "kind": "node",
+          "nodeId": "Node-28"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Resistor-3",
+          "pinId": "pin-1"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-115",
+        "from": {
+          "kind": "node",
+          "nodeId": "Node-28"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-154"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-116",
+        "from": {
+          "kind": "port",
+          "componentId": "opAmp-6",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Ground-5",
+          "pinId": "pin"
+        },
+        "vertices": [
+          {
+            "x": 180,
+            "y": -284
+          }
+        ]
+      },
+      {
+        "id": "connector-117",
+        "from": {
+          "kind": "port",
+          "componentId": "Resistor-29",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-30"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-118",
+        "from": {
+          "kind": "node",
+          "nodeId": "Node-30"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "opAmp-6",
+          "pinId": "pin-2"
+        },
+        "vertices": [
+          {
+            "x": 176,
+            "y": -300
+          }
+        ]
+      },
+      {
+        "id": "connector-119",
+        "from": {
+          "kind": "port",
+          "componentId": "WaveGen-31",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Resistor-3",
+          "pinId": "pin-2"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-121",
+        "from": {
+          "kind": "port",
+          "componentId": "Rail-34",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "opAmp-6",
+          "pinId": "pin-4"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-122",
+        "from": {
+          "kind": "port",
+          "componentId": "opAmp-6",
+          "pinId": "pin-5"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Rail-33",
+          "pinId": "pin-1"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-123",
+        "from": {
+          "kind": "port",
+          "componentId": "WaveGen-32",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Resistor-29",
+          "pinId": "pin-2"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-128",
+        "from": {
+          "kind": "port",
+          "componentId": "opAmp-6",
+          "pinId": "pin-3"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-27"
+        },
+        "vertices": []
+      },
+      {
+        "id": "connector-134",
+        "from": {
+          "kind": "port",
+          "componentId": "Ground-25",
+          "pinId": "pin"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Oscope-17",
+          "pinId": "pin-5"
+        },
+        "vertices": []
+      },
+      {
+        "id": "Connector-154",
+        "from": {
+          "kind": "port",
+          "componentId": "WaveGen-153",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "Resistor-152",
+          "pinId": "pin-2"
+        },
+        "vertices": []
+      },
+      {
+        "id": "Connector-155",
+        "from": {
+          "kind": "port",
+          "componentId": "Resistor-152",
+          "pinId": "pin-1"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-154"
+        },
+        "vertices": []
+      },
+      {
+        "id": "Connector-156",
+        "from": {
+          "kind": "node",
+          "nodeId": "Node-154"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-30"
+        },
+        "vertices": []
+      },
+      {
+        "id": "Connector-161",
+        "from": {
+          "kind": "port",
+          "componentId": "devkitC-155",
+          "pinId": "RX"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "SerialPort-38",
+          "pinId": "tx"
+        },
+        "vertices": []
+      },
+      {
+        "id": "Connector-162",
+        "from": {
+          "kind": "port",
+          "componentId": "devkitC-155",
+          "pinId": "TX"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "SerialPort-38",
+          "pinId": "rx"
+        },
+        "vertices": [
+          {
+            "x": -112,
+            "y": -148
+          },
+          {
+            "x": -112,
+            "y": -124
+          }
+        ]
+      },
+      {
+        "id": "Connector-175",
+        "from": {
+          "kind": "port",
+          "componentId": "devkitC-155",
+          "pinId": "G34"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-157"
+        },
+        "vertices": [
+          {
+            "x": -264,
+            "y": -140
+          },
+          {
+            "x": -264,
+            "y": -292
+          }
+        ]
+      },
+      {
+        "id": "Connector-176",
+        "from": {
+          "kind": "port",
+          "componentId": "Oscope-17",
+          "pinId": "pin-2"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-157"
+        },
+        "vertices": [
+          {
+            "x": 100,
+            "y": -164
+          }
+        ]
+      },
+      {
+        "id": "Connector-177",
+        "from": {
+          "kind": "node",
+          "nodeId": "Node-157"
+        },
+        "to": {
+          "kind": "node",
+          "nodeId": "Node-27"
+        },
+        "vertices": []
+      }
+    ]
+  },
+  "visual": {
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    },
+    "wireRoutes": "explicit"
+  },
+  "simulationSettings": {
+    "initialStepSeconds": 1e-06,
+    "minimumStepSeconds": 1e-06,
+    "maximumStepSeconds": 1e-06,
+    "adaptiveTimeStep": false,
+    "timeScale": 1,
+    "maximumNewtonIterations": 100000
+  }
+}

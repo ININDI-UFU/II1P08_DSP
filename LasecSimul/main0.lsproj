@@ -29,7 +29,7 @@
       "typeId": "peripherals.lasecplot",
       "properties": {
         "source_name": "main0",
-        "baudrate": 921600,
+        "baudrate": 115200,
         "data_bits": 8,
         "stop_bits": 1,
         "parity": "none",
@@ -46,23 +46,9 @@
     }
   ],
   "topology": {
-    "revision": 1,
+    "revision": 5,
     "nodes": [],
     "conductors": [
-      {
-        "id": "wire-esp-tx",
-        "from": {
-          "kind": "port",
-          "componentId": "lasecplot-1",
-          "pinId": "rx"
-        },
-        "to": {
-          "kind": "port",
-          "componentId": "devkitC-1",
-          "pinId": "TX"
-        },
-        "vertices": []
-      },
       {
         "id": "wire-esp-rx",
         "from": {
@@ -76,14 +62,37 @@
           "pinId": "RX"
         },
         "vertices": []
+      },
+      {
+        "id": "wire-1796202828223-688771",
+        "from": {
+          "kind": "port",
+          "componentId": "devkitC-1",
+          "pinId": "TX"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "lasecplot-1",
+          "pinId": "rx"
+        },
+        "vertices": [
+          {
+            "x": 187.80776870502672,
+            "y": 74
+          },
+          {
+            "x": 187.80776870502672,
+            "y": 98
+          }
+        ]
       }
     ]
   },
   "visual": {
     "viewport": {
-      "x": 238.87929290334353,
-      "y": 77.5737187753794,
-      "zoom": 1.8114473285278125
+      "x": 288.02748733966666,
+      "y": 44.379139141592646,
+      "zoom": 1.1193788857355635
     },
     "wireRoutes": "explicit"
   },

@@ -1,105 +1,63 @@
+// =============================================================================
+//  main1.cpp - Filtro digital passa-baixa em tempo real (sinal simulado)
+// -----------------------------------------------------------------------------
+//  Roteiro (repetido a cada amostra, 100 vezes por segundo):
+//    1. Calcula uma amostra do sinal de teste x[n] = sen(10 Hz) + sen(40 Hz)
+//    2. Filtra essa amostra com um passa-baixa IIR (biquads em cascata) -> y[n]
+//       O filtro deixa passar 10 Hz e atenua 40 Hz.
+//    3. Envia x e y pela serial (LasecPlot / Teleplot)
+//  E a versao sem hardware do main2.cpp: o filtro e o mesmo, mas aqui o sinal
+//  e calculado no proprio ESP32 em vez de lido do ADC.
+// =============================================================================
 #include <Arduino.h>
-#include <math.h>
+#include "services/wserial.h"  // envio de graficos pela serial
+#include "dsps_biquad.h"       // esp-dsp: filtro IIR de 2a ordem (biquad)
 
-#include "services/wserial.h"
-#include "dsps_biquad.h"
+// ---------- Parametros do sinal ----------
+constexpr float    fs    = 100.0f;      // frequencia de amostragem [Hz]
+constexpr uint32_t Ts_us = 1000000 / fs; // periodo de amostragem [us] (10 ms)
+constexpr float    f1    = 10.0f;       // tom abaixo do corte -> deve passar
+constexpr float    f2    = 40.0f;       // tom acima do corte  -> deve ser atenuado
 
-// Versao simulada (sem hardware) do main2.cpp:
-// - gera um sinal periodico sintetico no lugar da leitura real do ADC
-// - aplica os mesmos dois biquads passa-baixa em cascata
-// - envia sinal original e sinal filtrado pela serial (wserial/Teleplot)
-
-constexpr uint32_t SERIAL_BAUD = 921600;
-constexpr float SAMPLE_RATE_HZ = 100.0f;
-constexpr uint32_t SAMPLE_PERIOD_US = static_cast<uint32_t>(1000000.0f / SAMPLE_RATE_HZ);
-
-// Sinal simulado: 10 Hz (deve passar) + 40 Hz (deve ser atenuado pelo filtro abaixo).
-// As duas fecham exatamente em 10 amostras @ fs=100 Hz:
-// 10 Hz -> 1 ciclo em 10 amostras | 40 Hz -> 4 ciclos em 10 amostras.
-constexpr float SIGNAL_FREQ_PASS = 10.0f;
-constexpr float SIGNAL_FREQ_STOP = 40.0f;
-constexpr int   SIGNAL_PERIOD    = 10;
-
-static float signal_lut[SIGNAL_PERIOD];
-static int lut_index = 0;
-
-// Butterworth passa-baixa de 4a ordem, fs=100 Hz, fc=20 Hz.
-// Esta frequencia de corte deixa 10 Hz passar bem e atenua fortemente 40 Hz.
-// Coeficientes no formato exigido por dsps_biquad_f32:
-// [b0, b1, b2, a1, a2], com a0 = 1.
-static float lowpass_stage1_coeffs[5] = {
-    0.046582906636443676f,
-    0.09316581327288735f,
-    0.046582906636443676f,
-    -0.3289756779965208f,
-    0.06458765330651409f,
+// ---------- Coeficientes do filtro ----------
+// Butterworth passa-baixa de 4a ordem, corte em 20 Hz, fs = 100 Hz (2 biquads).
+// Cada linha e um biquad {b0, b1, b2, a1, a2} (a0 = 1), que calcula:
+//   y[n] = b0*x[n] + b1*x[n-1] + b2*x[n-2] - a1*y[n-1] - a2*y[n-2]
+float biquads_df2t[2][5] = {
+    {4.658290664e-02f, 9.316581327e-02f, 4.658290664e-02f, -3.289756774e-01f, 6.458765492e-02f},
+    {1.000000000e+00f, 2.000000000e+00f, 1.000000000e+00f, -4.531195207e-01f, 4.663255708e-01f},
 };
+constexpr int NUM_BIQUADS = sizeof(biquads_df2t) / sizeof(biquads_df2t[0]);  // = numero de linhas
 
-static float lowpass_stage2_coeffs[5] = {
-    1.0f,
-    2.0f,
-    1.0f,
-    -0.4531195201603722f,
-    0.4663255708081653f,
-};
+// Memoria de cada biquad (as amostras passadas). Fica FORA do loop() porque precisa
+// sobreviver de uma amostra para a proxima; comeca zerada.
+float w[NUM_BIQUADS][2];
 
-static float lowpass_stage1_state[2] = {0.0f, 0.0f};
-static float lowpass_stage2_state[2] = {0.0f, 0.0f};
-
-void prepararSinalSimulado() {
-    for (int i = 0; i < SIGNAL_PERIOD; i++) {
-        const float n = static_cast<float>(i);
-        signal_lut[i] =
-            sinf(2.0f * PI * SIGNAL_FREQ_PASS * n / SAMPLE_RATE_HZ) +
-            sinf(2.0f * PI * SIGNAL_FREQ_STOP * n / SAMPLE_RATE_HZ);
-    }
-}
-
-float readSimulatedVolts() {
-    const float sample = signal_lut[lut_index];
-    lut_index++;
-    if (lut_index >= SIGNAL_PERIOD) {
-        lut_index = 0;
-    }
-    return sample;
-}
-
-float filterLowpassCascade(float sample) {
-    float stage1 = 0.0f;
-    float filtered = 0.0f;
-
-    dsps_biquad_f32(&sample, &stage1, 1, lowpass_stage1_coeffs, lowpass_stage1_state);
-    dsps_biquad_f32(&stage1, &filtered, 1, lowpass_stage2_coeffs, lowpass_stage2_state);
-
-    return filtered;
-}
-
-void publishSample(float raw, float filtered) {
-    wserial.plot("raw", raw, "V");
-    wserial.plot("filtered", filtered, "V");
-}
-
-void updateAll() {
-    const float raw = readSimulatedVolts();
-    const float filtered = filterLowpassCascade(raw);
-    publishSample(raw, filtered);
-}
+uint32_t n = 0;          // indice da amostra (0, 1, 2, ...)
+uint32_t tAnterior = 0;  // instante da ultima amostra [us]
 
 void setup() {
-    wserial.begin(SERIAL_BAUD);
+    wserial.begin(115200);  // mesma velocidade do monitor_speed do platformio.ini
     delay(1000);
-    prepararSinalSimulado();
-    wserial.println("Simulacao @ 100 Hz: sinal sintetico e passa-baixa biquad em cascata");
+    tAnterior = micros();
 }
 
 void loop() {
-    static uint32_t lastMs = 0;
-    const uint32_t now = micros();
+    wserial.update();                         // mantem a serial atendida
+    if (micros() - tAnterior < Ts_us) return; // ainda nao passaram 10 ms: nada a fazer
+    tAnterior += Ts_us;                       // proxima amostra exatamente 10 ms depois
 
-    if ((now - lastMs) >= SAMPLE_PERIOD_US) {
-        lastMs = now;
-        updateAll(); // ponto de entrada principal para breakpoints
+    // 1. x[n] = sen(2*pi*f1*n/fs) + sen(2*pi*f2*n/fs)
+    float x = sinf(2 * PI * f1 * n / fs) + sinf(2 * PI * f2 * n / fs);
+    n++;
+
+    // 2. y[n]: a amostra passa por todos os biquads, um depois do outro (cascata)
+    float y = x;
+    for (int k = 0; k < NUM_BIQUADS; k++) {
+        dsps_biquad_f32(&y, &y, 1, biquads_df2t[k], w[k]);  // y = biquad_k(y), uma amostra
     }
 
-    wserial.update();
+    // 3. Graficos: x deve mostrar os dois tons somados; y, praticamente so o de 10 Hz
+    wserial.plot("x", x, "V");
+    wserial.plot("y", y, "V");
 }

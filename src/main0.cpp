@@ -80,7 +80,7 @@ void calcularEspectroDb(const float *sinal, float *magDb) {
 }
 
 void setup() {
-    wserial.begin(921600);  // mesma velocidade do monitor_speed do platformio.ini
+    wserial.begin(115200);  // mesma velocidade do monitor_speed do platformio.ini
     delay(1000);
 
     dsps_fft2r_init_fc32(NULL, N);  // prepara a tabela de senos/cossenos da FFT
