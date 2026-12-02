@@ -5,7 +5,7 @@
       "id": "Rail-34",
       "typeId": "sources.rail",
       "properties": {
-        "voltage": 5,
+        "voltage": 1.65,
         "__ui_idLabelX": -24,
         "__ui_idLabelY": -15.999999999999998,
         "__ui_idLabelRotation": 90,
@@ -29,7 +29,7 @@
       "id": "Rail-33",
       "typeId": "sources.rail",
       "properties": {
-        "voltage": -5,
+        "voltage": -1.65,
         "__ui_idLabelX": 24,
         "__ui_idLabelY": -16,
         "__ui_idLabelRotation": 90,
@@ -55,7 +55,7 @@
       "properties": {
         "waveType": "Sine",
         "freqHz": 110,
-        "semiAmplitude": 1,
+        "semiAmplitude": 0.5,
         "__ui_simulideRaw_out": "true",
         "phaseShift": 0,
         "__ui_simulideRaw_steps": "100",
@@ -67,8 +67,8 @@
         "__ui_idLabelX": 64,
         "__ui_idLabelY": -24,
         "__ui_idLabelRotation": 0,
-        "__ui_valueLabelX": 16,
-        "__ui_valueLabelY": 8,
+        "__ui_valueLabelX": 60,
+        "__ui_valueLabelY": -2,
         "__ui_valueLabelRotation": 0,
         "running": true
       },
@@ -89,7 +89,7 @@
       "properties": {
         "waveType": "Sine",
         "freqHz": 10,
-        "semiAmplitude": 1,
+        "semiAmplitude": 0.5,
         "__ui_simulideRaw_out": "false",
         "phaseShift": 0,
         "__ui_simulideRaw_steps": "100",
@@ -101,10 +101,10 @@
         "__ui_idLabelX": 64,
         "__ui_idLabelY": -24,
         "__ui_idLabelRotation": 0,
-        "__ui_valueLabelX": 17,
-        "__ui_valueLabelY": 8,
+        "__ui_valueLabelX": 58,
+        "__ui_valueLabelY": -2,
         "__ui_valueLabelRotation": 0,
-        "running": false
+        "running": true
       },
       "label": "WaveGen-115",
       "showId": false,
@@ -158,8 +158,8 @@
       "flipH": false,
       "flipV": false,
       "visual": {
-        "x": 92,
-        "y": -68,
+        "x": 100,
+        "y": 36,
         "rotation": 0
       }
     },
@@ -169,7 +169,7 @@
       "properties": {
         "inputMode": "single",
         "filter": 0.3,
-        "autoScale": false,
+        "autoScale": true,
         "tracks": 1,
         "sampleIntervalNs": 50000,
         "tunnels": ",,,,",
@@ -187,7 +187,7 @@
         "__ui_simulideRaw_autosc": "4",
         "__ui_simulideRaw_hidech": "false,false,false,false,",
         "__ui_simulideRaw_volpos": "-4.96123,-4.96123,-4.96123,-4.96123,",
-        "__ui_instrumentView": "{\"version\":1,\"kind\":\"oscope\",\"width\":820,\"height\":570,\"timeZeroRatio\":0.5,\"activeTab\":\"all\",\"timeDivMs\":47.409830784,\"tracks\":1,\"channels\":[{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602}],\"triggerSource\":1,\"autoScaleChannel\":\"none\",\"filterThreshold\":0.3}",
+        "__ui_instrumentView": "{\"timeDivMs\":47.409830784,\"timePosMs\":16.368780602,\"activeChannel\":\"all\",\"tracks\":1,\"filter\":0.3,\"trigger\":\"0\",\"triggerEdge\":\"rising\",\"auto\":\"0\",\"thresholdRising\":2.5,\"thresholdFalling\":2.5,\"hidden\":[true,false,false,false],\"bus\":[false,false,false,false],\"voltDiv\":[0.0001,0.840864,0.840864,0.840864],\"voltPos\":[0,-4.96123,-4.96123,-4.96123],\"tunnels\":[\"\",\"\",\"\",\"\"],\"pauseCondition\":\"\",\"version\":2,\"kind\":\"oscope\",\"width\":820,\"height\":570,\"timeZeroRatio\":0.5,\"activeTab\":\"all\",\"channels\":[{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602},{\"hidden\":false,\"voltDiv\":0.840864,\"voltPos\":-4.96123,\"timePosMs\":16.368780602}],\"triggerSource\":1,\"autoScaleChannel\":\"none\",\"filterThreshold\":0.3}",
         "__ui_idLabelX": -80,
         "__ui_idLabelY": -80,
         "__ui_idLabelRotation": 0,
@@ -219,9 +219,9 @@
         "__ui_valueLabelRotation": 0,
         "powerPins": true,
         "switchPins": false,
-        "voltPos": 5.0,
-        "voltNeg": 0.0,
-        "outImpedance": 1e-07
+        "voltPos": 5,
+        "voltNeg": 0,
+        "outImpedance": 1e-7
       },
       "label": "opAmp-43",
       "showId": false,
@@ -275,7 +275,7 @@
       "flipH": false,
       "flipV": false,
       "visual": {
-        "x": 148,
+        "x": 124,
         "y": -356,
         "rotation": 0
       }
@@ -301,34 +301,6 @@
       "visual": {
         "x": 204,
         "y": -356,
-        "rotation": 0
-      }
-    },
-    {
-      "id": "SerialPort-38",
-      "typeId": "peripherals.serialport",
-      "properties": {
-        "__ui_simulideRaw_auto": "false",
-        "__ui_simulideRaw_port": "\\\\.\\CNCB0",
-        "baudrate": 115200,
-        "data_bits": 8,
-        "stop_bits": 1,
-        "__ui_simulideRaw_serialmon": "false",
-        "__ui_idLabelX": -34,
-        "__ui_idLabelY": -20,
-        "__ui_idLabelRotation": 0,
-        "__ui_valueLabelX": 0,
-        "__ui_valueLabelY": 0,
-        "__ui_valueLabelRotation": 0
-      },
-      "label": "SerialPort-101",
-      "showId": false,
-      "showValue": false,
-      "flipH": false,
-      "flipV": false,
-      "visual": {
-        "x": -44,
-        "y": -132,
         "rotation": 0
       }
     },
@@ -362,7 +334,7 @@
       "properties": {
         "waveType": "Sine",
         "freqHz": 40,
-        "semiAmplitude": 1,
+        "semiAmplitude": 0.5,
         "__ui_simulideRaw_out": "false",
         "phaseShift": 0,
         "__ui_simulideRaw_steps": "100",
@@ -374,8 +346,8 @@
         "__ui_idLabelX": 64,
         "__ui_idLabelY": -24,
         "__ui_idLabelRotation": 0,
-        "__ui_valueLabelX": 16,
-        "__ui_valueLabelY": 8,
+        "__ui_valueLabelX": 56,
+        "__ui_valueLabelY": -3,
         "__ui_valueLabelRotation": 0,
         "running": false
       },
@@ -414,10 +386,25 @@
         "y": -196,
         "rotation": 0
       }
+    },
+    {
+      "id": "component-1796211161687-946068",
+      "typeId": "peripherals.lasecplot",
+      "properties": {
+        "source_name": "LasecPlot-1"
+      },
+      "label": "LasecPlot-1",
+      "showValue": false,
+      "showDialValue": false,
+      "visual": {
+        "x": -32,
+        "y": -149.60000000000008,
+        "rotation": 0
+      }
     }
   ],
   "topology": {
-    "revision": 0,
+    "revision": 80,
     "nodes": [
       {
         "id": "Node-30",
@@ -470,7 +457,7 @@
         "vertices": [
           {
             "x": 108,
-            "y": -356
+            "y": -351.5
           }
         ]
       },
@@ -485,7 +472,12 @@
           "kind": "node",
           "nodeId": "Node-28"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 176,
+            "y": -351.5
+          }
+        ]
       },
       {
         "id": "connector-114",
@@ -498,7 +490,12 @@
           "componentId": "Resistor-3",
           "pinId": "pin-1"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 176,
+            "y": -351.5
+          }
+        ]
       },
       {
         "id": "connector-115",
@@ -524,12 +521,7 @@
           "componentId": "Ground-5",
           "pinId": "pin"
         },
-        "vertices": [
-          {
-            "x": 180,
-            "y": -284
-          }
-        ]
+        "vertices": []
       },
       {
         "id": "connector-117",
@@ -542,7 +534,12 @@
           "kind": "node",
           "nodeId": "Node-30"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 176,
+            "y": -303.5
+          }
+        ]
       },
       {
         "id": "connector-118",
@@ -558,7 +555,7 @@
         "vertices": [
           {
             "x": 176,
-            "y": -300
+            "y": -284
           }
         ]
       },
@@ -574,7 +571,12 @@
           "componentId": "Resistor-3",
           "pinId": "pin-2"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 236,
+            "y": -348
+          }
+        ]
       },
       {
         "id": "connector-121",
@@ -588,7 +590,12 @@
           "componentId": "opAmp-6",
           "pinId": "pin-4"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 144,
+            "y": -260
+          }
+        ]
       },
       {
         "id": "connector-122",
@@ -602,7 +609,12 @@
           "componentId": "Rail-33",
           "pinId": "pin-1"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 164,
+            "y": -308
+          }
+        ]
       },
       {
         "id": "connector-123",
@@ -616,7 +628,12 @@
           "componentId": "Resistor-29",
           "pinId": "pin-2"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 236,
+            "y": -300
+          }
+        ]
       },
       {
         "id": "connector-128",
@@ -629,7 +646,12 @@
           "kind": "node",
           "nodeId": "Node-27"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 108,
+            "y": -276
+          }
+        ]
       },
       {
         "id": "connector-134",
@@ -643,7 +665,12 @@
           "componentId": "Oscope-17",
           "pinId": "pin-5"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 108,
+            "y": -11
+          }
+        ]
       },
       {
         "id": "Connector-154",
@@ -657,7 +684,12 @@
           "componentId": "Resistor-152",
           "pinId": "pin-2"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 236,
+            "y": -324
+          }
+        ]
       },
       {
         "id": "Connector-155",
@@ -670,7 +702,12 @@
           "kind": "node",
           "nodeId": "Node-154"
         },
-        "vertices": []
+        "vertices": [
+          {
+            "x": 176,
+            "y": -327.5
+          }
+        ]
       },
       {
         "id": "Connector-156",
@@ -683,43 +720,6 @@
           "nodeId": "Node-30"
         },
         "vertices": []
-      },
-      {
-        "id": "Connector-161",
-        "from": {
-          "kind": "port",
-          "componentId": "devkitC-155",
-          "pinId": "RX"
-        },
-        "to": {
-          "kind": "port",
-          "componentId": "SerialPort-38",
-          "pinId": "tx"
-        },
-        "vertices": []
-      },
-      {
-        "id": "Connector-162",
-        "from": {
-          "kind": "port",
-          "componentId": "devkitC-155",
-          "pinId": "TX"
-        },
-        "to": {
-          "kind": "port",
-          "componentId": "SerialPort-38",
-          "pinId": "rx"
-        },
-        "vertices": [
-          {
-            "x": -112,
-            "y": -148
-          },
-          {
-            "x": -112,
-            "y": -124
-          }
-        ]
       },
       {
         "id": "Connector-175",
@@ -757,7 +757,7 @@
         "vertices": [
           {
             "x": 100,
-            "y": -164
+            "y": -91
           }
         ]
       },
@@ -772,23 +772,53 @@
           "nodeId": "Node-27"
         },
         "vertices": []
+      },
+      {
+        "id": "wire-1796211177182-154143",
+        "from": {
+          "kind": "port",
+          "componentId": "devkitC-155",
+          "pinId": "RX"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "component-1796211161687-946068",
+          "pinId": "tx"
+        },
+        "vertices": []
+      },
+      {
+        "id": "wire-1796211189422-159249",
+        "from": {
+          "kind": "port",
+          "componentId": "devkitC-155",
+          "pinId": "TX"
+        },
+        "to": {
+          "kind": "port",
+          "componentId": "component-1796211161687-946068",
+          "pinId": "rx"
+        },
+        "vertices": [
+          {
+            "x": -76.19223129497328,
+            "y": -150
+          },
+          {
+            "x": -76.19223129497328,
+            "y": -125.60000000000008
+          }
+        ]
       }
     ]
   },
   "visual": {
     "viewport": {
-      "x": 0,
-      "y": 0,
-      "zoom": 1
+      "x": 191.8393956156756,
+      "y": 485.80766987497356,
+      "zoom": 1.000000000000003
     },
     "wireRoutes": "explicit"
   },
-  "simulationSettings": {
-    "initialStepSeconds": 1e-06,
-    "minimumStepSeconds": 1e-06,
-    "maximumStepSeconds": 1e-06,
-    "adaptiveTimeStep": false,
-    "timeScale": 1,
-    "maximumNewtonIterations": 100000
-  }
+  "simulationSettings": {}
 }

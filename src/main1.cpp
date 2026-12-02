@@ -23,10 +23,16 @@ constexpr float    f2    = 40.0f;       // tom acima do corte  -> deve ser atenu
 // Butterworth passa-baixa de 4a ordem, corte em 20 Hz, fs = 100 Hz (2 biquads).
 // Cada linha e um biquad {b0, b1, b2, a1, a2} (a0 = 1), que calcula:
 //   y[n] = b0*x[n] + b1*x[n-1] + b2*x[n-2] - a1*y[n-1] - a2*y[n-2]
+// float biquads_df2t[2][5] = {
+//     {4.658290664e-02f, 9.316581327e-02f, 4.658290664e-02f, -3.289756774e-01f, 6.458765492e-02f},
+//     {1.000000000e+00f, 2.000000000e+00f, 1.000000000e+00f, -4.531195207e-01f, 4.663255708e-01f},
+// };
+
 float biquads_df2t[2][5] = {
-    {4.658290664e-02f, 9.316581327e-02f, 4.658290664e-02f, -3.289756774e-01f, 6.458765492e-02f},
-    {1.000000000e+00f, 2.000000000e+00f, 1.000000000e+00f, -4.531195207e-01f, 4.663255708e-01f},
+    {1.133930077e-02f, 2.267860154e-02f, 1.133930077e-02f, -8.253196896e-01f, 1.978851404e-01f},
+    {1.000000000e+00f, 2.000000000e+00f, 1.000000000e+00f, -1.078756203e+00f, 5.657278525e-01f},
 };
+
 constexpr int NUM_BIQUADS = sizeof(biquads_df2t) / sizeof(biquads_df2t[0]);  // = numero de linhas
 
 // Memoria de cada biquad (as amostras passadas). Fica FORA do loop() porque precisa
